@@ -567,10 +567,42 @@ export default function Home() {
               </div>
             </div>
           ) : (
-            <div className="flex gap-4 min-w-max">
-              {COLUMNAS.map(columna => (
-                <ColumnaKanban key={columna.id} columna={columna} conversaciones={obtenerConversacionesPorEtapa(columna.id)} onSelectConversacion={setConversacionSeleccionada} />
-              ))}
+            <div className="flex gap-4">
+              {/* Kanban existente - izquierda */}
+              <div className="flex gap-4 min-w-max">
+                {COLUMNAS.map(columna => (
+                  <ColumnaKanban key={columna.id} columna={columna} conversaciones={obtenerConversacionesPorEtapa(columna.id)} onSelectConversacion={setConversacionSeleccionada} />
+                ))}
+              </div>
+              
+              {/* Panel derecho - todas las conversaciones (NUEVO) */}
+              <div className="w-80 flex-shrink-0 bg-slate-800/50 rounded-xl p-4 ml-4">
+                <h3 className="text-white font-semibold mb-3">Todas las Conversaciones</h3>
+                <div className="space-y-2 max-h-[calc(100vh-200px)] overflow-y-auto">
+                  {conversaciones.sort((a, b) => b.ultimaActualizacion.getTime() - a.ultimaActualizacion.getTime()).map(conv => {
+                    const etapa = COLUMNAS.find(c => c.id === conv.etapa)
+                    const colorBorde = conv.etapa === 'nuevo' ? 'border-l-blue-500' :
+                      conv.etapa === 'en_conversacion' ? 'border-l-amber-500' :
+                      conv.etapa === 'cliente_potencial' ? 'border-l-orange-500' : 'border-l-green-500'
+                    return (
+                      <div 
+                        key={conv.id} 
+                        onClick={() => setConversacionSeleccionada(conv)}
+                        className={`bg-slate-700 rounded-lg p-3 cursor-pointer hover:bg-slate-600 transition-colors border-l-4 ${colorBorde}`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <div className="font-medium text-white truncate flex-1">{conv.nombreCliente}</div>
+                          <span className="text-xs bg-slate-600 px-2 py-1 rounded text-slate-300">
+                            {conv.mensajes.length}
+                          </span>
+                        </div>
+                        <div className="text-sm text-slate-400 truncate mt-1">{conv.ultimoMensaje}</div>
+                        <div className="text-xs text-slate-500 mt-2">{etapa?.titulo}</div>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
             </div>
           )}
         </main>
