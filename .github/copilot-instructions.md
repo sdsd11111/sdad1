@@ -1,0 +1,6 @@
+- [x] Crear copilot-instructions.md
+- [ ] Clarificar Project Requirements
+- [ ] Scaffold el Proyecto Next.js + TypeScript + React
+- [ ] Instalar dependencias (Tailwind, @dnd-kit)
+- [ ] Compilar y verificar
+- [ ] Ejecutar proyecto
